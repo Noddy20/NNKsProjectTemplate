@@ -14,7 +14,5 @@ import dagger.hilt.android.components.ActivityRetainedComponent
 internal class PresentationArchitectureModule {
 
     @Provides
-    fun providesDefaultFailureDataMapper(): Mapper<FailureResult, FailureData> {
-        return DefaultFailureDataMapper()
-    }
+    fun providesDefaultFailureDataMapper(): Mapper<FailureResult, FailureData> = DefaultFailureDataMapper()
 }

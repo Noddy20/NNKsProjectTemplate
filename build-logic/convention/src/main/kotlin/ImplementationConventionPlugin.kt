@@ -10,9 +10,9 @@ class ImplementationConventionPlugin : Plugin<Project> {
                 throw GradleException(
                     "convention.implementation is only for ':implementation' modules, not '$path'."
                 )
-        }
-        pluginManager.apply(AndroidLibraryConventionPlugin::class.java)
-        pluginManager.apply(HiltConventionPlugin::class.java)
+            }
+            pluginManager.apply(AndroidLibraryConventionPlugin::class.java)
+            pluginManager.apply(HiltConventionPlugin::class.java)
         }
     }
 }

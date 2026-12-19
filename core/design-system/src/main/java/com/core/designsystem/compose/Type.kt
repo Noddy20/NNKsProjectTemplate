@@ -45,7 +45,6 @@ val Typography.body2: TextStyle
         letterSpacing = (0.2).sp
     )
 
-
 val Typography.caption1: TextStyle
     @Composable get() = TextStyle(
         fontFamily = FontFamily.Default,
@@ -81,7 +80,6 @@ val Typography.captionLarge: TextStyle
         fontStyle = FontStyle.Normal,
         letterSpacing = (0.4).sp
     )
-
 
 val Typography.button: TextStyle
     @Composable get() = TextStyle(
@@ -155,5 +153,5 @@ val AppTypography: Typography
             fontSize = 16.sp,
             lineHeight = 24.sp,
             letterSpacing = 0.5.sp
-        ),
+        )
     )

@@ -2,6 +2,7 @@ import org.gradle.api.JavaVersion
 
 object ProjectConfig {
     const val COMPILE_SDK = 37
+
     /** Minor API level; some AndroidX releases (e.g. Compose BOM 2026.11) need 37.1+. */
     const val COMPILE_SDK_MINOR = 2
     const val MIN_SDK = 24

@@ -1,6 +1,6 @@
 package com.core.storage.preference
 
-sealed class PreferencesKey<K> private constructor (val name: String){
+sealed class PreferencesKey<K> private constructor(val name: String) {
 
     class BooleanKey(name: String) : PreferencesKey<Boolean>(name)
 

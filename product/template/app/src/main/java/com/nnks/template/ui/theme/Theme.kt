@@ -47,7 +47,7 @@ internal val LightColors = lightColorScheme(
     outlineVariant = outlineVariantLight,
     inverseSurface = inverseSurfaceLight,
     inverseOnSurface = inverseOnSurfaceLight,
-    inversePrimary = inversePrimaryLight,
+    inversePrimary = inversePrimaryLight
 )
 
 internal val DarkColors = darkColorScheme(
@@ -87,7 +87,7 @@ internal val DarkColors = darkColorScheme(
     outlineVariant = outlineVariantDark,
     inverseSurface = inverseSurfaceDark,
     inverseOnSurface = inverseOnSurfaceDark,
-    inversePrimary = inversePrimaryDark,
+    inversePrimary = inversePrimaryDark
 )
 
 @Composable
@@ -104,6 +104,7 @@ fun NNKsTemplateTheme(
         }
 
         darkTheme -> DarkColors
+
         else -> LightColors
     }
 

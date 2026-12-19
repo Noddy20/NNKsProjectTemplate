@@ -41,24 +41,31 @@ class ErrorResponseMapperImplTest {
 
     @Test
     fun `should return unknown failure data when server error response contains empty values`() = runBlocking {
-        val result = mapper.invoke(ErrorResponse.ServerError(
-            code = String.Empty,
-            description = String.Empty
-        ))
+        val result = mapper.invoke(
+            ErrorResponse.ServerError(
+                code = String.Empty,
+                description = String.Empty
+            )
+        )
 
         assertEquals(FailureResult.UnknownError, result)
     }
 
     @Test
     fun `should return server failure data when server error response contains values`() = runBlocking {
-        val result = mapper.invoke(ErrorResponse.ServerError(
-            code = "No data!",
-            description = "No data found, symbol may be delisted"
-        ))
+        val result = mapper.invoke(
+            ErrorResponse.ServerError(
+                code = "No data!",
+                description = "No data found, symbol may be delisted"
+            )
+        )
 
-        assertEquals(FailureResult.ServerError(
-            title = "No data!",
-            message = "No data found, symbol may be delisted"
-        ), result)
+        assertEquals(
+            FailureResult.ServerError(
+                title = "No data!",
+                message = "No data found, symbol may be delisted"
+            ),
+            result
+        )
     }
 }

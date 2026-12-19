@@ -31,10 +31,7 @@ rootProject.name = "NNKsProjectTemplate"
 private annotation class ModuleDsl
 
 @ModuleDsl
-private class ModuleScope(
-    private val parentPath: String,
-    private val includeModule: (String) -> Unit
-) {
+private class ModuleScope(private val parentPath: String, private val includeModule: (String) -> Unit) {
     fun parentModule(name: String, block: ModuleScope.() -> Unit) {
         ModuleScope("$parentPath:$name", includeModule).block()
     }

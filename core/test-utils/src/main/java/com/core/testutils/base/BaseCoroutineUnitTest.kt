@@ -4,13 +4,13 @@ import androidx.annotation.CallSuper
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import com.core.multithreading.coroutines.DispatchersProvider
 import com.core.testutils.rule.MainCoroutineRule
+import java.io.File
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.serialization.json.Json
 import org.junit.Before
 import org.junit.Rule
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
-import java.io.File
 
 @OptIn(ExperimentalCoroutinesApi::class)
 abstract class BaseCoroutineUnitTest {
@@ -44,11 +44,8 @@ abstract class BaseCoroutineUnitTest {
             .thenReturn(mainCoroutineRule.testDispatcher)
     }
 
-    protected inline fun <reified T> readResourcesJson(fileName: String): T {
-        return json.decodeFromString<T>(readResourcesJsonString(fileName))
-    }
+    protected inline fun <reified T> readResourcesJson(fileName: String): T =
+        json.decodeFromString<T>(readResourcesJsonString(fileName))
 
-    protected fun readResourcesJsonString(fileName: String): String {
-        return File("src/test/resources/$fileName").readText()
-    }
+    protected fun readResourcesJsonString(fileName: String): String = File("src/test/resources/$fileName").readText()
 }

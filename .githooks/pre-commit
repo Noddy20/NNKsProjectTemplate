@@ -1,0 +1,14 @@
+#!/bin/sh
+# ktlint (through Spotless) when the commit touches Kotlin or Gradle Kotlin files.
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip once: git commit --no-verify
+if [ -z "$(git diff --cached --name-only --diff-filter=ACMR -- '*.kt' '*.kts')" ]; then
+    exit 0
+fi
+
+echo "pre-commit: ./gradlew spotlessCheck"
+if ! ./gradlew --quiet spotlessCheck; then
+    echo ""
+    echo "pre-commit: formatting issues found. Run ./gradlew spotlessApply, stage the changes and commit again."
+    exit 1
+fi

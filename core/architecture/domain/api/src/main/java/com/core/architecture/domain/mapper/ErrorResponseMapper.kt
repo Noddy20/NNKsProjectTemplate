@@ -11,9 +11,11 @@ interface ErrorResponseMapper : Mapper<ErrorResponse, FailureResult> {
 
 internal class ErrorResponseMapperImpl : ErrorResponseMapper {
 
-    override suspend fun invoke(from: ErrorResponse): FailureResult = when(from) {
+    override suspend fun invoke(from: ErrorResponse): FailureResult = when (from) {
         ErrorResponse.NoDataFound -> FailureResult.NoDataFound
+
         ErrorResponse.NoInternet -> FailureResult.NoInternet
+
         is ErrorResponse.ServerError -> {
             val (code, description) = from
             if (code.isNullOrBlank() || description.isNullOrBlank()) {
@@ -22,6 +24,7 @@ internal class ErrorResponseMapperImpl : ErrorResponseMapper {
                 FailureResult.ServerError(title = code, message = description)
             }
         }
+
         ErrorResponse.UnknownError -> FailureResult.UnknownError
     }
 }

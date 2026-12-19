@@ -1,3 +1,4 @@
+import com.android.build.api.dsl.Lint
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 import org.gradle.api.plugins.JavaPluginExtension
@@ -11,18 +12,20 @@ class JvmLibraryConventionPlugin : Plugin<Project> {
         with(target) {
             pluginManager.apply("java-library")
             pluginManager.apply("org.jetbrains.kotlin.jvm")
+            pluginManager.apply("com.android.lint")
 
             extensions.configure<JavaPluginExtension> {
                 sourceCompatibility = ProjectConfig.JAVA_KOTLIN_VERSION
                 targetCompatibility = ProjectConfig.JAVA_KOTLIN_VERSION
-        }
-        extensions.configure<KotlinJvmProjectExtension> {
-            compilerOptions {
-                jvmTarget.set(JvmTarget.fromTarget(ProjectConfig.JAVA_KOTLIN_VERSION.toString()))
             }
-        }
+            extensions.configure<KotlinJvmProjectExtension> {
+                compilerOptions {
+                    jvmTarget.set(JvmTarget.fromTarget(ProjectConfig.JAVA_KOTLIN_VERSION.toString()))
+                }
+            }
+            extensions.configure<Lint> { configureLint(this) }
 
-        enforceModuleRules()
+            enforceModuleRules()
         }
     }
 }

@@ -3,3 +3,4 @@
 - To start a new project from this template, use the `setup-new-project` project skill. Never run its setup script against the template repository itself.
 - For anything about modules (adding features or core modules, build files, settings entries, dependencies), follow the `android-modularization` skill. Don't hand-write `namespace`, SDK levels or Hilt/KSP wiring in module build files, because the `build-logic` convention plugins provide them.
 - Build with `./gradlew assembleDebug`. A `[module-rules]` failure means a dependency breaks the module rules, so fix the dependency rather than the check.
+- Before committing, run `./gradlew spotlessApply` and make sure `./gradlew spotlessCheck lint` passes; the git hooks run the same checks. Fix lint findings in code instead of suppressing them or adding a baseline, unless the user agrees.

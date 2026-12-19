@@ -86,6 +86,10 @@ the new project.
   [Secrets](#secrets)).
 - The new project includes this template's MIT `LICENSE`. Replace it or
   delete it if the new app isn't open source.
+- Check that the git hooks are on with `git config core.hooksPath`; it should
+  print `.githooks`. The setup turns them on when the project has a git
+  repository. If you ran `git init` yourself afterwards, run
+  `git config core.hooksPath .githooks`.
 - Add features with the `android-modularization` skill, then make the first
   commit.
 
@@ -110,6 +114,18 @@ features/               empty, add features per project
 - Shared constants (SDK levels, Java version, base URL) live in `build-logic/convention/src/main/kotlin/ProjectConfig.kt`.
 
 Use the `android-modularization` skill to add features and core modules.
+
+## Code checks
+
+| Check | Run by hand | Runs automatically |
+|---|---|---|
+| Module dependency rules | any Gradle build | on every build |
+| ktlint (through Spotless, with the Compose rules) | `./gradlew spotlessCheck`, fix with `./gradlew spotlessApply` | `pre-commit` hook, when the commit touches `.kt` or `.kts` files |
+| Android Lint, warnings count as errors | `./gradlew lint` | `pre-push` hook |
+
+- ktlint covers every `.kt` and `.kts` file in the repo, `build-logic` included. Its style is set in `.editorconfig` (`android_studio` style, 120 columns, PascalCase allowed for `@Composable` functions).
+- Android Lint runs in every module, the pure Kotlin ones too. The convention plugins set it up in `build-logic/.../AndroidLint.kt`, and project-wide severities live in `lint.xml`. The dependency-update checks are off there, because a new library release shouldn't make a push fail.
+- The hooks live in `.githooks/`. Turn them on once per clone with `git config core.hooksPath .githooks`. To skip them once, use `git commit --no-verify` or `git push --no-verify`.
 
 ## Secrets
 

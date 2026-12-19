@@ -28,9 +28,10 @@ class AndroidLibraryConventionPlugin : Plugin<Project> {
                     sourceCompatibility = ProjectConfig.JAVA_KOTLIN_VERSION
                     targetCompatibility = ProjectConfig.JAVA_KOTLIN_VERSION
                 }
-        }
+                configureLint(lint)
+            }
 
-        enforceModuleRules()
+            enforceModuleRules()
         }
     }
 }

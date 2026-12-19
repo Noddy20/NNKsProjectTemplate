@@ -1,0 +1,11 @@
+#!/bin/sh
+# Android Lint on every module before pushing. It takes longer than ktlint,
+# so it runs on push rather than on every commit.
+# Enable once per clone: git config core.hooksPath .githooks
+# Skip once: git push --no-verify
+echo "pre-push: ./gradlew lint"
+if ! ./gradlew --quiet lint; then
+    echo ""
+    echo "pre-push: Android Lint found problems. See the lint-results HTML report of each failing module under build/reports/."
+    exit 1
+fi

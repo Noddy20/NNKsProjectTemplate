@@ -6,13 +6,13 @@ import androidx.core.os.BundleCompat
 import androidx.lifecycle.SavedStateHandle
 import com.core.logger.Logger
 import com.core.networkclient.clientfactory.json
-import kotlinx.serialization.encodeToString
 import java.io.Serializable
+import kotlinx.serialization.encodeToString
 
-inline fun <reified T: Parcelable> Bundle.getParcelableCompat(key: String): T? =
+inline fun <reified T : Parcelable> Bundle.getParcelableCompat(key: String): T? =
     BundleCompat.getParcelable(this, key, T::class.java)
 
-inline fun <reified T: Serializable> Bundle.getSerializableCompat(key: String): T? =
+inline fun <reified T : Serializable> Bundle.getSerializableCompat(key: String): T? =
     BundleCompat.getSerializable(this, key, T::class.java)
 
 inline fun <reified T : Any?> Bundle.putJsonSerializable(key: String, value: T) {

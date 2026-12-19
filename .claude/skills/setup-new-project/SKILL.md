@@ -59,12 +59,13 @@ Run the same command without `--dry-run`, adding `--fresh-git` if the user said 
 - rewrites `MIN_SDK` and `BASE_URL` in `build-logic/.../ProjectConfig.kt`
 - turns the template README into a project README on first setup
 - updates `identity.json`, then lists any leftover mentions of the old identity
+- enables the tracked git hooks with `git config core.hooksPath .githooks` when the project has a git repository: ktlint on commit, Android Lint on push
 
 If the script reports leftovers, look at each one and fix it by hand if it's real.
 
 ## 5. Verify
 
-1. Run `./gradlew assembleDebug` in the new project.
+1. Run `./gradlew assembleDebug spotlessCheck lint` in the new project. The setup can change line lengths (longer package or theme names), so if `spotlessCheck` fails, run `./gradlew spotlessApply` and check again.
 2. Run `python3 ~/.claude/skills/android-modularization/scripts/check_module_rules.py <new-root>` if that skill is installed.
 3. Run `grep -rn "NNKs\|nnks" <new-root> --exclude-dir=build --exclude-dir=.git --exclude-dir=.claude`. The only expected match is the README's "Created from NNKs Project Template" line. On first setup the script turns the template README into a project README.
 

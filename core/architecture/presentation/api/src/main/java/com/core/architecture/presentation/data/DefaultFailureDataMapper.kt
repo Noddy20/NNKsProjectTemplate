@@ -1,7 +1,10 @@
 package com.core.architecture.presentation.data
 
 import com.core.architecture.domain.data.FailureResult
-import com.core.architecture.domain.data.FailureResult.*
+import com.core.architecture.domain.data.FailureResult.NoDataFound
+import com.core.architecture.domain.data.FailureResult.NoInternet
+import com.core.architecture.domain.data.FailureResult.ServerError
+import com.core.architecture.domain.data.FailureResult.UnknownError
 import com.core.architecture.domain.mapper.Mapper
 import com.core.architecture.presentation.api.R
 import com.core.architecture.presentation.model.FailureData

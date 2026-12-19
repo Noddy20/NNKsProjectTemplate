@@ -1,18 +1,16 @@
 package com.core.networkclient.clientfactory
 
 import com.core.networkclient.BuildConfig
+import java.util.concurrent.TimeUnit
+import javax.inject.Inject
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.kotlinx.serialization.asConverterFactory
-import java.util.concurrent.TimeUnit
-import javax.inject.Inject
 
-internal class NetworkClientFactoryImpl @Inject constructor(
-    baseUrl: String
-) : NetworkClientFactory {
+internal class NetworkClientFactoryImpl @Inject constructor(baseUrl: String) : NetworkClientFactory {
 
     private val okHttpClient: OkHttpClient = OkHttpClient.Builder().apply {
         if (BuildConfig.DEBUG) {
@@ -30,9 +28,7 @@ internal class NetworkClientFactoryImpl @Inject constructor(
         .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
         .build()
 
-    override fun <T> create(clientService: Class<T>): T {
-        return retrofit.create(clientService)
-    }
+    override fun <T> create(clientService: Class<T>): T = retrofit.create(clientService)
 
     companion object {
         private const val CONNECTION_TIMEOUT_SECONDS = 60L

@@ -261,6 +261,11 @@ def main():
         subprocess.run(["git", "init", "-q", str(root)], check=True)
         print("Re-initialised git repository.")
 
+    # Enable the tracked git hooks (ktlint on commit, Android Lint on push).
+    if (root / ".git").exists() and (root / ".githooks").is_dir():
+        subprocess.run(["git", "-C", str(root), "config", "core.hooksPath", ".githooks"], check=True)
+        print("Enabled git hooks from .githooks (pre-commit: ktlint, pre-push: Android Lint).")
+
     # 6. Report leftovers so nothing is silently missed.
     leftovers = []
     for f in text_files(root):
