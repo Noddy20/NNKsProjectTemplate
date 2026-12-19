@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="color_shimmer">#C2C2C2</color>
+    <color name="color_white">#FFFFFF</color>
+    <color name="color_black">#FF000000</color>
+    <color name="color_primary">#5E6CE8</color>
+    <color name="color_accent">#9ED8DB</color>
+    <color name="color_chart_progress">#1F31D6</color>
+    <color name="color_chart_progress_fill">#828DED</color>
+    <color name="color_text_main">#283440</color>
+</resources>

@@ -1,0 +1,10 @@
+{
+  "gradleName": "NNKsProjectTemplate",
+  "displayName": "NNKs Project Template",
+  "applicationId": "com.nnks.template",
+  "packageName": "com.nnks.template",
+  "productModule": "template",
+  "themeName": "NNKsTemplate",
+  "minSdk": 24,
+  "baseUrl": "empty"
+}
