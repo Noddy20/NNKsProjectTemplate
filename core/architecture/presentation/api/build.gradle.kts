@@ -1,12 +1,14 @@
 plugins {
-    id("convention.android.library")
-    id("convention.hilt")
-    id("convention.android.compose")
-    alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.lib.hilt)
+    alias(libs.plugins.lib.compose)
+    alias(libs.plugins.lib.navigation)
+    alias(libs.plugins.lib.lifecycle)
+    alias(libs.plugins.lib.serialization)
+    alias(libs.plugins.lib.coroutines)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -20,9 +22,6 @@ android {
             )
         }
     }
-    buildFeatures {
-        compose = true
-    }
 }
 
 dependencies {
@@ -30,18 +29,4 @@ dependencies {
     api(projects.core.logger)
     api(projects.core.multiThreading.api)
     api(projects.core.architecture.domain.api)
-
-    implementation(libs.androidx.activity.compose)
-    api(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.navigation3.runtime)
-    implementation(libs.androidx.navigation3.ui)
-
-    implementation(libs.coroutines.android)
-    implementation(libs.dagger.hilt.android)
-    ksp(libs.dagger.hilt.android.compiler)
-
-    api(libs.kotlinx.serialization.json)
-
-    api(libs.androidx.lifecycle.runtime.ktx)
-    api(libs.lifecycle.viewmodel.ktx)
 }

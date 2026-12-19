@@ -1,12 +1,12 @@
 import java.util.Properties
 
 plugins {
-    id("convention.implementation")
-    alias(libs.plugins.kotlinx.serialization)
+    alias(libs.plugins.convention.implementation)
+    alias(libs.plugins.lib.network)
+    alias(libs.plugins.lib.coroutines)
 }
 
 android {
-
     val localProperties = Properties()
     val localPropertiesFile = File(rootDir, "secret.properties")
     if (localPropertiesFile.exists() && localPropertiesFile.isFile) {
@@ -48,14 +48,4 @@ android {
 dependencies {
     implementation(projects.core.ktx.kotlinKtx)
     api(projects.core.networkClient.api)
-
-    implementation(libs.coroutines.android)
-    implementation(libs.dagger.hilt.android)
-    ksp(libs.dagger.hilt.android.compiler)
-
-    implementation(libs.retrofit)
-    implementation(libs.okhttp)
-    implementation(libs.okhttp.logging.interceptor)
-    implementation(libs.kotlinx.serialization.json)
-    implementation(libs.retrofit.kotlinx.serialization.converter)
 }

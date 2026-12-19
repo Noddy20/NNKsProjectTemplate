@@ -33,6 +33,7 @@ composablePreviewScanner = "0.11.1"
 [libraries]
 android-gradlePlugin = { group = "com.android.tools.build", name = "gradle", version.ref = "agp" }
 kotlin-gradlePlugin = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
+room-gradlePlugin = { group = "androidx.room", name = "room-gradle-plugin", version.ref = "room" }
 roborazzi-gradlePlugin = { group = "io.github.takahirom.roborazzi", name = "roborazzi-gradle-plugin", version.ref = "roborazzi" }
 # Core
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
@@ -114,3 +115,23 @@ kotlin-ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
 kotlinx-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }
 roborazzi = { id = "io.github.takahirom.roborazzi", version.ref = "roborazzi" }
+androidx-room = { id = "androidx.room", version.ref = "room" }
+
+# This project's own plugins from build-logic (no version: they come from the included build).
+# Module types: what a module is
+convention-jvm-library = { id = "convention.jvm.library" }
+convention-android-library = { id = "convention.android.library" }
+convention-implementation = { id = "convention.implementation" }
+convention-android-application = { id = "convention.android.application" }
+convention-android-feature = { id = "convention.android.feature" }
+convention-android-screenshot = { id = "convention.android.screenshot" }
+# Library groups: what a module uses
+lib-hilt = { id = "lib.hilt" }
+lib-compose = { id = "lib.compose" }
+lib-room = { id = "lib.room" }
+lib-serialization = { id = "lib.serialization" }
+lib-network = { id = "lib.network" }
+lib-coroutines = { id = "lib.coroutines" }
+lib-navigation = { id = "lib.navigation" }
+lib-lifecycle = { id = "lib.lifecycle" }
+lib-test = { id = "lib.test" }

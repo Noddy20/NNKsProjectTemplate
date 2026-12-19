@@ -12,7 +12,7 @@ class ImplementationConventionPlugin : Plugin<Project> {
                 )
             }
             pluginManager.apply(AndroidLibraryConventionPlugin::class.java)
-            pluginManager.apply(HiltConventionPlugin::class.java)
+            pluginManager.apply(HiltLibPlugin::class.java)
         }
     }
 }

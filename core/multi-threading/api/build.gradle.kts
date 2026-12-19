@@ -1,7 +1,4 @@
 plugins {
-    id("convention.jvm.library")
-}
-
-dependencies {
-    api(libs.coroutines.core)
+    alias(libs.plugins.convention.jvm.library)
+    alias(libs.plugins.lib.coroutines)
 }

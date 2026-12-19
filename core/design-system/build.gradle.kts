@@ -1,11 +1,10 @@
 plugins {
-    id("convention.android.library")
-    id("convention.android.compose")
-    id("convention.android.screenshot")
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.lib.compose)
+    alias(libs.plugins.convention.android.screenshot)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -23,9 +22,4 @@ android {
 
 dependencies {
     implementation(projects.core.ktx.androidKtx)
-    implementation(libs.androidx.compose.material3)
-    implementation(libs.androidx.activity.compose)
-    implementation(libs.androidx.compose.ui.tooling.preview)
-
-    debugImplementation(libs.androidx.compose.ui.tooling)
 }

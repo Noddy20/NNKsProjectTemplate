@@ -1,9 +1,9 @@
 plugins {
-    id("convention.implementation")
+    alias(libs.plugins.convention.implementation)
+    alias(libs.plugins.lib.room)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -27,13 +27,4 @@ dependencies {
     api(projects.core.storage.api)
 
     implementation(libs.datastore.preferences)
-
-    implementation(libs.dagger.hilt.android)
-    ksp(libs.dagger.hilt.android.compiler)
-
-    implementation(libs.room)
-    implementation(libs.room.ktx)
-    ksp(libs.room.compiler)
-
-    androidTestImplementation(libs.room.testing)
 }

@@ -1,10 +1,10 @@
 plugins {
-    id("convention.android.library")
-    id("convention.hilt")
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.lib.hilt)
+    alias(libs.plugins.lib.coroutines)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -24,10 +24,6 @@ dependencies {
     implementation(projects.core.ktx.androidKtx)
     implementation(projects.core.logger)
     implementation(projects.core.multiThreading.api)
-
-    implementation(libs.coroutines.android)
-    implementation(libs.dagger.hilt.android)
-    ksp(libs.dagger.hilt.android.compiler)
 
     testImplementation(projects.core.testUtils)
 }

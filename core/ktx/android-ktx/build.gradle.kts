@@ -1,9 +1,11 @@
 plugins {
-    id("convention.android.library")
+    alias(libs.plugins.convention.android.library)
+    alias(libs.plugins.lib.serialization)
+    alias(libs.plugins.lib.lifecycle)
+    alias(libs.plugins.lib.navigation)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }
@@ -23,10 +25,6 @@ dependencies {
     api(projects.core.ktx.kotlinKtx)
     implementation(projects.core.logger)
     api(libs.androidx.core.ktx)
-    implementation(libs.kotlinx.serialization.json)
     implementation(projects.core.networkClient.api)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
     api(platform(libs.androidx.compose.bom))
-    implementation(libs.androidx.navigation3.runtime)
-    implementation(libs.androidx.navigation3.ui)
 }

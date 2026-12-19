@@ -1,7 +1,9 @@
 plugins {
-    id("convention.android.application")
-    id("convention.android.compose")
-    id("convention.android.screenshot")
+    alias(libs.plugins.convention.android.application)
+    alias(libs.plugins.lib.compose)
+    alias(libs.plugins.lib.lifecycle)
+    alias(libs.plugins.lib.test)
+    alias(libs.plugins.convention.android.screenshot)
 }
 
 // Release signing and versioning come from environment variables, which
@@ -48,11 +50,5 @@ android {
 }
 
 dependencies {
-    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.core.ktx)
-    implementation(libs.androidx.lifecycle.runtime.ktx)
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.androidx.espresso.core)
-    androidTestImplementation(libs.androidx.junit)
-    debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

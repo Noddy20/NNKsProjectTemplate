@@ -9,7 +9,7 @@ import org.gradle.kotlin.dsl.configure
 
 /**
  * Compose screenshot tests with Roborazzi. Apply after an Android base plugin
- * and convention.android.compose. Every @Preview in the module's namespace
+ * and lib.compose. Every @Preview in the module's namespace
  * becomes a Robolectric screenshot test, so there is no test code to write.
  *
  * Reference images: src/test/screenshots (committed).

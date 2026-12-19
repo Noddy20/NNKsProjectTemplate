@@ -1,9 +1,8 @@
 plugins {
-    id("convention.android.library")
+    alias(libs.plugins.convention.android.library)
 }
 
 android {
-
     defaultConfig {
         consumerProguardFiles("consumer-rules.pro")
     }

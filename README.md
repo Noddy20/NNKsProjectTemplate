@@ -109,7 +109,15 @@ features/               empty, add features per project
 ```
 
 - Modules are declared with the `modules { }` DSL in `settings.gradle.kts`.
-- Every module applies a `convention.*` plugin from `build-logic`. The plugins set the SDK levels and derive the Android namespace from the module path: `com.core.*` for core and `com.feature.*` for features.
+- Every module applies one `convention.*` plugin from `build-logic`, which says what the module is: `jvm.library`, `android.library`, `implementation`, `android.feature` (feature presentation modules) or `android.application`. These set the SDK levels and derive the Android namespace from the module path: `com.core.*` for core and `com.feature.*` for features.
+- `lib.*` plugins say what a module uses, and each adds a library group with its setup: `lib.hilt`, `lib.compose`, `lib.room`, `lib.serialization`, `lib.network`, `lib.coroutines`, `lib.navigation`, `lib.lifecycle` and `lib.test`. In an `api` module the libraries are exposed as `api`, elsewhere they're `implementation`.
+- Both kinds are applied type-safely from the version catalog:
+  ```kotlin
+  plugins {
+      alias(libs.plugins.convention.implementation)
+      alias(libs.plugins.lib.room)
+  }
+  ```
 - The plugins also enforce the dependency rules when Gradle configures the build. Only the app may depend on `:implementation` modules, api modules depend only on api modules at the same or a lower layer, and core never depends on features.
 - Shared constants (SDK levels, Java version, base URL) live in `build-logic/convention/src/main/kotlin/ProjectConfig.kt`.
 

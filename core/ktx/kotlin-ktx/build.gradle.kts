@@ -1,3 +1,3 @@
 plugins {
-    id("convention.jvm.library")
+    alias(libs.plugins.convention.jvm.library)
 }
