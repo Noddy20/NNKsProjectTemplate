@@ -1,0 +1,38 @@
+# Dependabot opens pull requests that update dependencies; CI then checks each one.
+# It runs monthly. To check now: Insights > Dependency graph > Dependabot >
+# "Check for updates" (next to each ecosystem).
+version: 2
+updates:
+  # Libraries and plugins in gradle/libs.versions.toml (build-logic uses the same catalog),
+  # plus the Gradle wrapper.
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # Kotlin, the Compose compiler plugin and KSP must move together.
+      kotlin:
+        patterns:
+          - "org.jetbrains.kotlin*"
+          - "com.google.devtools.ksp*"
+      androidx:
+        patterns:
+          - "androidx.*"
+          - "com.android.*"
+      other-minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Compose rules 0.7.0 needs ktlint 2.0, which isn't published yet.
+      # Remove this entry once ktlint 2.0 is out and ktlint is updated with it.
+      - dependency-name: "io.nlopez.compose.rules:ktlint"
+        versions: [">= 0.7.0"]
+
+  # Versions of the actions in .github/workflows (SHA pins are updated too).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

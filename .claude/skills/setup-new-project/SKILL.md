@@ -35,7 +35,7 @@ Read `identity.json` to see the current values. Then ask for the values below, i
 | API base URL | `https://api.example.com/` | Used by `core:network-client` as `BuildConfig.BASE_URL` | the current value (`empty`) |
 | Start fresh git history? | yes | Deletes `.git` and runs `git init` | yes, for a fresh copy |
 
-Also mention, without blocking on it, that `core:network-client` reads `API_KEY` from a git-ignored `secret.properties` file at the project root. If they have a key, they can create that file themselves. Never ask them to paste the key into the chat, and never write it into a tracked file.
+Also mention, without blocking on it, that releases are signed and published by `.github/workflows/release.yml` from GitHub secrets (see the README's "Release and Google Play" section), so nothing needs to be set up now. Also mention that `core:network-client` reads `API_KEY` from a git-ignored `secret.properties` file at the project root. If they have a key, they can create that file themselves. Never ask them to paste the key into the chat, and never write it into a tracked file.
 
 ## 3. Preview and confirm
 
@@ -54,8 +54,10 @@ Ask the user to confirm, especially the application ID.
 Run the same command without `--dry-run`, adding `--fresh-git` if the user said yes to fresh history. The script:
 - rewrites `rootProject.name` and `product("…")` in `settings.gradle.kts`
 - rewrites `namespace` and `applicationId` in the app's `build.gradle.kts`
+- rewrites `APPLICATION_ID` in `.github/workflows/release.yml`, which the Google Play upload uses as the package name
 - moves `product/<old>` to `product/<new>`, and moves the Kotlin package folders in `main`, `test` and `androidTest`
 - rewrites `package` and `import` lines, the theme composable and style names, the `app_name` string and the instrumented-test package assertion
+- renames the app's screenshot reference images in `src/test/screenshots/`, whose file names start with the package
 - rewrites `MIN_SDK` and `BASE_URL` in `build-logic/.../ProjectConfig.kt`
 - turns the template README into a project README on first setup
 - updates `identity.json`, then lists any leftover mentions of the old identity
@@ -65,7 +67,7 @@ If the script reports leftovers, look at each one and fix it by hand if it's rea
 
 ## 5. Verify
 
-1. Run `./gradlew assembleDebug spotlessCheck lint` in the new project. The setup can change line lengths (longer package or theme names), so if `spotlessCheck` fails, run `./gradlew spotlessApply` and check again.
+1. Run `./gradlew assembleDebug spotlessCheck lint test -Proborazzi.test.verify=true` in the new project. The setup can change line lengths (longer package or theme names), so if `spotlessCheck` fails, run `./gradlew spotlessApply` and check again.
 2. Run `python3 ~/.claude/skills/android-modularization/scripts/check_module_rules.py <new-root>` if that skill is installed.
 3. Run `grep -rn "NNKs\|nnks" <new-root> --exclude-dir=build --exclude-dir=.git --exclude-dir=.claude`. The only expected match is the README's "Created from NNKs Project Template" line. On first setup the script turns the template README into a project README.
 

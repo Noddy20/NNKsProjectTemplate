@@ -7,6 +7,7 @@ dependencies {
     // `apply false` declarations, so the two never diverge.
     compileOnly(libs.android.gradlePlugin)
     compileOnly(libs.kotlin.gradlePlugin)
+    compileOnly(libs.roborazzi.gradlePlugin)
 }
 
 gradlePlugin {
@@ -30,6 +31,10 @@ gradlePlugin {
         register("androidCompose") {
             id = "convention.android.compose"
             implementationClass = "AndroidComposeConventionPlugin"
+        }
+        register("androidScreenshot") {
+            id = "convention.android.screenshot"
+            implementationClass = "AndroidScreenshotConventionPlugin"
         }
         register("androidApplication") {
             id = "convention.android.application"

@@ -193,6 +193,10 @@ def main():
              f'assertEquals("{new["applicationId"]}", appContext.packageName)', count_required=False)
     edit(app / "src/main/res/values/strings.xml", r'<string name="app_name">.*?</string>',
          f'<string name="app_name">{xml_escape(new["displayName"])}</string>')
+    release_wf = root / ".github/workflows/release.yml"
+    if release_wf.exists():
+        edit(release_wf, rf'APPLICATION_ID: {q(old["applicationId"])}\b',
+             f'APPLICATION_ID: {new["applicationId"]}', count_required=False)
     config = root / "build-logic/convention/src/main/kotlin/ProjectConfig.kt"
     edit(config, r"const val MIN_SDK = \d+", f"const val MIN_SDK = {new['minSdk']}")
     edit(config, r'const val BASE_URL = ".*?"', f'const val BASE_URL = "{new["baseUrl"]}"')
@@ -249,6 +253,13 @@ def main():
                 parent = parent.parent
             (base / new_rel).parent.mkdir(parents=True, exist_ok=True)
             shutil.move(str(tmp), str(base / new_rel))
+
+    # 4b. Screenshot reference images are named after the preview's package.
+    shots = app / "src/test/screenshots"
+    if shots.is_dir() and old["packageName"] != new["packageName"]:
+        for img in shots.iterdir():
+            if img.name.startswith(old["packageName"] + "."):
+                img.rename(shots / (new["packageName"] + img.name[len(old["packageName"]):]))
 
     # 5. Move the product folder.
     if old["productModule"] != new["productModule"]:

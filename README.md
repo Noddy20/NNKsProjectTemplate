@@ -9,7 +9,7 @@ added per project.
 Never run the setup on this repository itself: always work on a copy. The
 setup rewrites the project's identity in place.
 
-**Requirements:** JDK 17+, Android SDK with platform 37, Python 3.
+**Requirements:** JDK 17+ to start Gradle (it downloads JDK 25 for its daemon if needed), Android SDK with platform 37, Python 3.
 
 ### Option A: with Claude Code (recommended)
 
@@ -122,10 +122,95 @@ Use the `android-modularization` skill to add features and core modules.
 | Module dependency rules | any Gradle build | on every build |
 | ktlint (through Spotless, with the Compose rules) | `./gradlew spotlessCheck`, fix with `./gradlew spotlessApply` | `pre-commit` hook, when the commit touches `.kt` or `.kts` files |
 | Android Lint, warnings count as errors | `./gradlew lint` | `pre-push` hook |
+| Compose screenshot tests (Roborazzi) | `./gradlew verifyRoborazziDebug`, re-record with `./gradlew recordRoborazziDebug` | CI Unit tests job |
 
 - ktlint covers every `.kt` and `.kts` file in the repo, `build-logic` included. Its style is set in `.editorconfig` (`android_studio` style, 120 columns, PascalCase allowed for `@Composable` functions).
 - Android Lint runs in every module, the pure Kotlin ones too. The convention plugins set it up in `build-logic/.../AndroidLint.kt`, and project-wide severities live in `lint.xml`. The dependency-update checks are off there, because a new library release shouldn't make a push fail.
+- **Screenshot tests:** modules that apply `convention.android.screenshot` (the app and `core:design-system` here; add it to feature presentation modules) turn every `@Preview` into a Robolectric screenshot test, with no test code to write. Reference images live in each module's `src/test/screenshots/` and are committed. When CI finds a visual change, it attaches the reference, new and diff images as the `screenshot-diffs` artifact. If the change is intended, run the **Record screenshots** workflow on your branch. Recording on CI avoids font differences between macOS and Linux. Robolectric renders with Android SDK `ProjectConfig.SCREENSHOT_TEST_SDK` (36), because it doesn't support SDK 37 yet.
 - The hooks live in `.githooks/`. Turn them on once per clone with `git config core.hooksPath .githooks`. To skip them once, use `git commit --no-verify` or `git push --no-verify`.
+
+## GitHub Actions
+
+| Workflow | Runs | What it does |
+|---|---|---|
+| `ci.yml` | every push to `main` and every pull request | Validates the Gradle wrapper, then runs four parallel jobs: **ktlint**, **Android Lint**, **Unit tests** (`./gradlew test` including the screenshot tests, with a results table on the run page) and **Build debug**. Configuring the build also enforces the module rules. Failing jobs attach their HTML reports. |
+| `record-screenshots.yml` | manually, on a branch | Re-records the screenshot reference images on the CI runner. On `main` it opens a pull request; on any other branch it commits to that branch. Needs **Settings → Actions → General → Allow GitHub Actions to create and approve pull requests** for the pull request. Its commits don't trigger CI, so push again or reopen the pull request to run the checks. |
+| `instrumented-tests.yml` | manually, from the Actions tab | Runs `connectedDebugAndroidTest` on an emulator; you pick the API level. Takes 10–15 minutes. |
+| `codeql.yml` | pushes and pull requests to `main`, weekly, manually | CodeQL security scan of the Kotlin and Java code; results appear under **Security → Code scanning**. In a private repository it needs GitHub Advanced Security, so it only runs there when the `CODEQL_ENABLED` variable is `true`. |
+| `release.yml` | version tags `v*`, manually | Signed release build, GitHub release and optional Google Play upload; see below. |
+
+CI also catches anything committed or pushed with `--no-verify`. Actions
+minutes are free for public repositories; private ones use the account's
+monthly allowance.
+
+**Dependabot** (`.github/dependabot.yml`) checks monthly for new versions of
+the libraries and plugins in `gradle/libs.versions.toml`, the Gradle wrapper
+and the actions, and opens grouped pull requests that CI then checks. Kotlin
+and KSP are grouped so they move together. To check right away, open
+**Insights → Dependency graph → Dependabot** and click **Check for updates**.
+
+## Release and Google Play
+
+`.github/workflows/release.yml` builds a signed AAB and APK, attaches them to a
+GitHub release, and can upload the AAB to Google Play. It runs when you push a
+version tag, or by hand from the Actions tab:
+
+```bash
+git tag v1.0.0 && git push origin v1.0.0
+```
+
+The tag sets `versionName` (`v1.0.0` becomes `1.0.0`). `versionCode` is the
+workflow run number plus `VERSION_CODE_OFFSET`. Nothing secret is stored in the
+repo: the workflow reads it from GitHub and passes it to Gradle as environment
+variables. Without them, a local `./gradlew assembleRelease` still works and
+produces an unsigned APK.
+
+### 1. Signing (required)
+
+Create an upload keystore once and keep it safe outside the repo (`*.jks` and
+`*.keystore` are git-ignored):
+
+```bash
+keytool -genkeypair -v -keystore upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000
+base64 -i upload.jks | pbcopy   # copies the keystore as base64
+```
+
+In GitHub, open **Settings → Environments**, create an environment named
+`release`, and add these secrets:
+
+| Secret | Value |
+|---|---|
+| `RELEASE_KEYSTORE_BASE64` | the base64 text copied above |
+| `RELEASE_KEYSTORE_PASSWORD` | keystore password |
+| `RELEASE_KEY_ALIAS` | key alias, `upload` above |
+| `RELEASE_KEY_PASSWORD` | key password |
+
+Repository secrets with the same names also work. An environment lets you add
+required reviewers before a release runs. If a secret is missing, the build
+job stops and names it.
+
+### 2. Google Play (optional)
+
+The Play job is skipped until you turn it on.
+
+1. Create the app in Play Console and upload its first AAB by hand. Play
+   doesn't accept API uploads until the app exists. Turn on Play App Signing.
+2. In Google Cloud, create a service account with a JSON key. In Play Console,
+   under **Users and permissions**, invite it with release permissions for
+   the app.
+3. Add the JSON key as the `PLAY_SERVICE_ACCOUNT_JSON` secret in the `release`
+   environment.
+4. Add these variables under **Settings → Secrets and variables → Actions →
+   Variables**:
+
+| Variable | Value | Default |
+|---|---|---|
+| `PLAY_PUBLISH_ENABLED` | `true` turns the Play upload on | off |
+| `PLAY_TRACK` | `internal`, `alpha`, `beta` or `production` | `internal` |
+| `PLAY_RELEASE_STATUS` | `completed`, or `draft` while the app is still waiting for its first review | `completed` |
+| `VERSION_CODE_OFFSET` | added to the run number, for example the last `versionCode` you uploaded by hand | `0` |
+
+Starting the workflow by hand also lets you pick the track for that run.
 
 ## Secrets
 

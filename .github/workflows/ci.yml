@@ -1,0 +1,124 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch or pull request cancels the older run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Runs first: a tampered gradle-wrapper.jar would run code in every job below.
+  wrapper-validation:
+    name: Gradle wrapper
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gradle/actions/wrapper-validation@v6
+
+  ktlint:
+    name: ktlint
+    needs: wrapper-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25 # the Gradle daemon JVM (gradle/gradle-daemon-jvm.properties)
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: spotlessCheck
+        run: ./gradlew spotlessCheck
+
+  lint:
+    name: Android Lint
+    needs: wrapper-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      - name: lint
+        run: ./gradlew lint --continue
+      - name: Upload lint reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: lint-reports
+          path: "**/build/reports/lint-results-*.html"
+          retention-days: 14
+
+  unit-tests:
+    name: Unit tests
+    needs: wrapper-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      # `test` covers JVM modules and the debug unit tests of Android modules,
+      # including the Roborazzi screenshot tests, which compare against src/test/screenshots.
+      - name: Unit and screenshot tests
+        run: ./gradlew test -Proborazzi.test.verify=true --continue
+      - name: Test summary
+        if: always()
+        run: python3 .github/scripts/test_summary.py "Unit tests" "**/build/test-results/**/*.xml" >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload test reports
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: unit-test-reports
+          path: "**/build/reports/tests/"
+          retention-days: 14
+      # For each changed screen: the reference, the new image and a highlighted diff.
+      # To accept the changes, run the "Record screenshots" workflow on this branch.
+      - name: Upload screenshot diffs
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshot-diffs
+          path: "**/build/outputs/roborazzi/"
+          if-no-files-found: ignore
+          retention-days: 14
+
+  build:
+    name: Build debug
+    needs: wrapper-validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 25
+      - uses: gradle/actions/setup-gradle@v6
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+      # Configuring the build also enforces the module rules.
+      # core:network-client builds without secret.properties (API_KEY stays empty).
+      - name: assembleDebug
+        run: ./gradlew assembleDebug

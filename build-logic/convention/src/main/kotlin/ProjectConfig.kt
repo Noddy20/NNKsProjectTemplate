@@ -7,6 +7,10 @@ object ProjectConfig {
     const val COMPILE_SDK_MINOR = 2
     const val MIN_SDK = 24
     const val TARGET_SDK = 37
+
+    // Android SDK that Robolectric emulates for screenshot tests. Robolectric
+    // usually trails the newest SDK; raise this once it supports COMPILE_SDK.
+    const val SCREENSHOT_TEST_SDK = 36
     const val IS_MINIFY_ENABLED_FOR_RELEASE = false
     const val ANDROID_TEST_INSTRUMENTATION = "androidx.test.runner.AndroidJUnitRunner"
     val JAVA_KOTLIN_VERSION = JavaVersion.VERSION_11

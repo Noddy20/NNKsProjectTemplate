@@ -12,3 +12,8 @@ local.properties
 
 # Secrets (API keys read by core:network-client)
 secret.properties
+
+# Release signing keys and Play service account (kept in GitHub secrets, never in git)
+*.jks
+*.keystore
+play-service-account*.json
