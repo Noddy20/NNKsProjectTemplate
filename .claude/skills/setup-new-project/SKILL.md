@@ -68,7 +68,7 @@ If the script reports leftovers, look at each one and fix it by hand if it's rea
 ## 5. Verify
 
 1. Run `./gradlew assembleDebug spotlessCheck lint test -Proborazzi.test.verify=true` in the new project. The setup can change line lengths (longer package or theme names), so if `spotlessCheck` fails, run `./gradlew spotlessApply` and check again.
-2. Run `python3 ~/.claude/skills/android-modularization/scripts/check_module_rules.py <new-root>` if that skill is installed.
+2. Run `python3 <new-root>/.claude/skills/android-modularization/scripts/check_module_rules.py <new-root>`.
 3. Run `grep -rn "NNKs\|nnks" <new-root> --exclude-dir=build --exclude-dir=.git --exclude-dir=.claude`. The only expected match is the README's "Created from NNKs Project Template" line. On first setup the script turns the template README into a project README.
 
 Fix any failure before going on. If the build fails, keep the setup skill in place so you can rerun the script.
