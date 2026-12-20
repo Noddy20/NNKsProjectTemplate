@@ -11,9 +11,9 @@ setup skill from the new project (it is not needed after setup):
 
 Usage (run from anywhere):
   python3 setup_project.py --root <project-root> \
-      --gradle-name Pilu --display-name "Pilu" \
-      --application-id com.pilubox [--package com.pilubox] \
-      [--product pilu] [--theme Pilu] [--min-sdk 24] [--base-url https://api.example.com/] \
+      --gradle-name MyApp --display-name "My App" \
+      --application-id com.example.myapp [--package com.example.myapp] \
+      [--product my-app] [--theme MyApp] [--min-sdk 24] [--base-url https://api.example.com/] \
       [--fresh-git] [--dry-run]
   python3 setup_project.py --root <project-root> --finalize
 
@@ -59,9 +59,9 @@ def validate(new):
         if bad:
             fail(f"{key} '{value}' uses Kotlin keyword(s) {bad} as a segment")
     if not MODULE_RE.match(new["productModule"]):
-        fail("product module: lowercase kebab-case, e.g. 'pilu' or 'my-app'")
+        fail("product module: lowercase kebab-case, e.g. 'my-app'")
     if not THEME_RE.match(new["themeName"]):
-        fail("theme name: PascalCase letters/digits, e.g. 'Pilu'")
+        fail("theme name: PascalCase letters/digits, e.g. 'MyApp'")
     if not (21 <= int(new["minSdk"]) <= 37):
         fail("min SDK must be between 21 and 37")
     if not new["displayName"].strip():

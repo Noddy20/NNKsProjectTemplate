@@ -30,7 +30,7 @@ interface CurrencyListRepository {
 
 Room `@Entity` and `@Dao` types used across modules also go in `data:api`. That module then needs `room-common`, which is pure JVM, so the module can stay `convention.jvm.library`.
 
-**Room databases:** a single `@Database` in `core:storage` has to list every feature's entities. That makes core depend on features, which breaks rule 5. PayPayTask has exactly this violation.
+**Room databases:** a single `@Database` in `core:storage` has to list every feature's entities. That makes core depend on features, which breaks rule 5. This is a common violation in older projects.
 - **Default:** each feature that persists data owns its own `@Database` in its `data:implementation` module, and builds it with `core:storage`'s shared helpers (a builder factory, converters).
 - **Alternative:** when the features truly need one database, such as for cross-feature transactions, put the `@Database` class in the product app, which may see everything. Provide the DAOs, which are declared in each feature's `data:api`, from an app-level Hilt module.
 

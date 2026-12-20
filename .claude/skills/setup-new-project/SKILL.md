@@ -25,12 +25,12 @@ Read `identity.json` to see the current values. Then ask for the values below, i
 
 | Input | Example | Rules | Default |
 |---|---|---|---|
-| Project (Gradle) name | `Pilu` | Letters, digits, `-` or `_`, with no spaces. Spaces turn off Gradle's type-safe `projects.*` accessors, which every module uses. | none: always ask |
-| App display name | `Pilu` | Free text, shown as the launcher label | the project name |
-| Application ID | `com.pilubox` | Lowercase dotted, at least 2 segments, no Kotlin keywords. **It can't change after the app is published on Play**, so confirm it explicitly. | none: always ask |
-| Kotlin package / namespace of the app module | `com.pilubox` | Same rules as the application ID | the application ID |
-| Product module name | `pilu` | Lowercase kebab-case. Becomes `product/<name>/app` | the project name, lowercased |
-| Theme name | `Pilu` | PascalCase. Becomes `<Name>Theme` and `Theme.<Name>` | the project name |
+| Project (Gradle) name | `MyApp` | Letters, digits, `-` or `_`, with no spaces. Spaces turn off Gradle's type-safe `projects.*` accessors, which every module uses. | none: always ask |
+| App display name | `MyApp` | Free text, shown as the launcher label | the project name |
+| Application ID | `com.example.myapp` | Lowercase dotted, at least 2 segments, no Kotlin keywords. **It can't change after the app is published on Play**, so confirm it explicitly. | none: always ask |
+| Kotlin package / namespace of the app module | `com.example.myapp` | Same rules as the application ID | the application ID |
+| Product module name | `my-app` | Lowercase kebab-case. Becomes `product/<name>/app` | the project name, lowercased |
+| Theme name | `MyApp` | PascalCase. Becomes `<Name>Theme` and `Theme.<Name>` | the project name |
 | Min SDK | `24` | 21–37 | the current value |
 | API base URL | `https://api.example.com/` | Used by `core:network-client` as `BuildConfig.BASE_URL` | the current value (`empty`) |
 | Start fresh git history? | yes | Deletes `.git` and runs `git init` | yes, for a fresh copy |

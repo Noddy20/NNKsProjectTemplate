@@ -83,7 +83,7 @@ These plugins assume AGP 9 with its built-in Kotlin support, so they don't apply
 8. Fix `R` imports for namespaces that changed (see below), then run `./gradlew assembleDebug`.
 9. Optionally, confirm the rules work by temporarily adding a forbidden dependency, such as a domain implementation depending on a data implementation. `./gradlew help` should fail with a `[module-rules]` message.
 
-This setup was verified end to end on a copy of Pilu (AGP 9.5.3, Gradle 9.9.2, Kotlin 2.4.21): all 22 modules converted, `assembleDebug` succeeded, and planted violations failed the configuration phase.
+This setup was verified end to end on a real multi-module app (AGP 9.5.3, Gradle 9.9.2, Kotlin 2.4.21): all 22 modules converted, `assembleDebug` succeeded, and planted violations failed the configuration phase.
 
 ## compileSdk
 
