@@ -146,6 +146,7 @@ Use the `android-modularization` skill to add features and core modules.
 | `instrumented-tests.yml` | manually, from the Actions tab | Runs `connectedDebugAndroidTest` on an emulator; you pick the API level. Takes 10–15 minutes. |
 | `codeql.yml` | pushes and pull requests to `main`, weekly, manually | CodeQL security scan of the Kotlin and Java code; results appear under **Security → Code scanning**. In a private repository it needs GitHub Advanced Security, so it only runs there when the `CODEQL_ENABLED` variable is `true`. |
 | `release.yml` | version tags `v*`, manually | Signed release build, GitHub release and optional Google Play upload; see below. |
+| `claude-review.yml` | pull requests opened or marked ready; `@claude` comments | Claude reviews the pull request with inline comments, and answers `@claude` requests. Uses your Claude subscription; skips until it's set up, see below. |
 
 CI also catches anything committed or pushed with `--no-verify`. Actions
 minutes are free for public repositories; private ones use the account's
@@ -219,6 +220,22 @@ The Play job is skipped until you turn it on.
 | `VERSION_CODE_OFFSET` | added to the run number, for example the last `versionCode` you uploaded by hand | `0` |
 
 Starting the workflow by hand also lets you pick the track for that run.
+
+## Claude code review
+
+`claude-review.yml` uses a Claude subscription (Pro or higher) instead of an
+API key. To turn it on:
+
+1. Install the [Claude GitHub App](https://github.com/apps/claude) on the repository.
+2. Run `claude setup-token` locally. It prints a token tied to your subscription.
+3. Save it as the repository secret `CLAUDE_CODE_OAUTH_TOKEN` under
+   **Settings → Secrets and variables → Actions**. Never commit it.
+
+Claude then reviews each pull request when it's opened or marked ready, and
+replies to `@claude ...` comments from people with write access. Drafts and
+pull requests from forks are skipped. Reviews count against the subscription's
+usage limits, so it doesn't review every push; comment `@claude review` for
+another pass. Edit the `prompt` in the workflow to change what it looks for.
 
 ## Secrets
 
