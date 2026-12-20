@@ -157,6 +157,6 @@ parentModule("currency-list") {
 
 ## Things to avoid
 
-- Flat `include(":features:x:data:api")` calls. They break the tree-shaped readability, and they're the old style used in PayPayTask.
+- Flat `include(":features:x:data:api")` calls. They break the tree-shaped readability, and they're the old flat style.
 - Declaring a parent path as a module, for example `mainModules("home")` next to `parentModule("home")`. Parents are grouping folders only.
 - Forgetting `includeBuild("build-logic")` in `pluginManagement`. Without it, none of the `convention.*` plugin IDs resolve.
